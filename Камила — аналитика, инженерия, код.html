@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Камила — аналитика, инженерия, код</title>
+<style>
+:root{--bg:#f2f2f4;--surface:#fff;--text:#1d1d1f;--muted:#6e6e73;--line:#d2d2d7;--glow:rgba(120,120,135,.28);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c0c0e;--surface:#17171a;--text:#f5f5f7;--muted:#98989f;--line:#2c2c30;--glow:rgba(190,190,210,.16)}}
+:root[data-theme="dark"]{--bg:#0c0c0e;--surface:#17171a;--text:#f5f5f7;--muted:#98989f;--line:#2c2c30;--glow:rgba(190,190,210,.16)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,"SF Pro Display","Segoe UI",Helvetica,Arial,sans-serif;line-height:1.5;overflow-x:hidden}
+#glow{position:fixed;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,var(--glow),transparent 65%);pointer-events:none;transform:translate(-50%,-50%);left:50%;top:30%;z-index:0;transition:left .25s ease-out,top .25s ease-out}
+main{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:0 22px}
+.hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.tag{font-size:14px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase}
+h1{font-size:clamp(48px,11vw,120px);font-weight:700;letter-spacing:-.04em;line-height:1;margin:14px 0 18px;background:linear-gradient(180deg,var(--text) 30%,var(--muted));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(18px,2.6vw,26px);color:var(--muted);max-width:640px}
+.hint{margin-top:46px;font-size:13px;color:var(--muted);animation:float 2.4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(8px)}}
+section{padding:70px 0}
+h2{font-size:clamp(30px,5vw,52px);letter-spacing:-.03em;margin-bottom:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:28px;position:relative;overflow:hidden;transition:transform .35s,border-color .35s}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(300px circle at var(--x,50%) var(--y,0%),var(--glow),transparent 70%);opacity:0;transition:opacity .3s}
+.card:hover{transform:translateY(-6px) scale(1.01);border-color:var(--muted)}
+.card:hover::before{opacity:1}
+.card>*{position:relative}
+.big{font-size:44px;font-weight:700;letter-spacing:-.03em}
+.card h3{font-size:19px;margin-bottom:6px}
+.card p{color:var(--muted);font-size:15px}
+.wide{grid-column:1/-1}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{border:1px solid var(--line);background:var(--surface);padding:10px 18px;border-radius:99px;font-size:15px;transition:.3s}
+.chip:hover{background:var(--text);color:var(--bg)}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s,transform .9s}
+.reveal.in{opacity:1;transform:none}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:60px 0 40px}
+.card{cursor:pointer}
+.ripple{position:fixed;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:radial-gradient(circle,transparent 60%,var(--muted) 64%,transparent 72%);pointer-events:none;z-index:15;opacity:0;animation:rip 1.4s ease-out forwards}
+@keyframes rip{0%{transform:scale(.3);opacity:.4}100%{transform:scale(24);opacity:0}}
+#ov{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:calc(20px + env(safe-area-inset-top,0px)) 20px calc(20px + env(safe-area-inset-bottom,0px));background:rgba(0,0,0,.35);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+#ov.open{opacity:1;visibility:visible}
+#pn{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:34px;max-width:560px;width:100%;max-height:100%;overflow:auto;transform:scale(.92) translateY(20px);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+#ov.open #pn{transform:none}
+#pn h2{margin:8px 0 22px;font-size:clamp(26px,5vw,34px)}
+.blk{border-top:1px solid var(--line);padding:14px 0}
+.blk b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+#x{position:absolute;top:16px;right:18px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--text);font-size:20px;cursor:pointer;transition:.3s}
+#x:hover{background:var(--text);color:var(--bg)}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.hint{animation:none}.ripple{display:none}#pn{transition:none}}
+</style>
+</head>
+<body>
+<div id="glow"></div>
+<main>
+<div class="hero">
+<div class="tag">Студентка · Польша</div>
+<h1>Камила</h1>
+<p class="lead">Аналитика, инженерия и вайбкодинг. Создаю то, чего ещё не существует.</p>
+<div class="hint">Листай вниз ↓</div>
+</div>
+
+<section class="reveal">
+<h2>Коротко обо мне</h2>
+<div class="grid">
+<div class="card"><div class="big">18</div><h3>лет</h3><p>Студентка, учусь в Польше по англоязычной программе, аналитическое направление.</p></div>
+<div class="card"><div class="big">8.0+</div><h3>IELTS</h3><p>Свободный английский: учёба, преподавание, выступления.</p></div>
+<div class="card"><div class="big">1 + 2</div><h3>места на конкурсах</h3><p>1 место по химии и 2 место по IT на городских конкурсах.</p></div>
+</div>
+</section>
+
+<section class="reveal">
+<h2>Что я делаю</h2>
+<div class="grid">
+<div class="card wide"><h3>Научные проекты и инженерия</h3><p>Соединяю науку с инженерией и собираю собственные реальные приборы, аналогов которых не существует.</p></div>
+<div class="card"><h3>Приложения</h3><p>Уже создавала собственные приложения.</p></div>
+<div class="card"><h3>Вайбкодинг</h3><p>По выходным развиваю этот навык, чтобы зарабатывать самостоятельно.</p></div>
+<div class="card"><h3>Преподавание</h3><p>Опыт преподавания английского по подготовке к SAT.</p></div>
+</div>
+</section>
+
+<section class="reveal">
+<h2>Путь</h2>
+<div class="grid">
+<div class="card"><h3>Школа</h3><p>10–11 класс закончила на красный аттестат.</p></div>
+<div class="card"><h3>Ораторское мастерство</h3><p>Прошла полный курс и выступаю уверенно.</p></div>
+<div class="card"><h3>Университет</h3><p>Цель: высокая успеваемость и сильная база в аналитике.</p></div>
+</div>
+</section>
+
+<section class="reveal">
+<h2>Навыки</h2>
+<div class="chips">
+<span class="chip">Аналитика</span><span class="chip">Инженерия</span><span class="chip">Вайбкодинг</span><span class="chip">Разработка приложений</span><span class="chip">Химия</span><span class="chip">IT</span><span class="chip">English C2</span><span class="chip">Публичные выступления</span><span class="chip">Преподавание</span>
+</div>
+</section>
+
+<footer>© Камила · Сделано с помощью вайбкодинга</footer>
+</main>
+<div id="ov" aria-hidden="true"><div id="pn" role="dialog" aria-modal="true"><button id="x" aria-label="Закрыть">×</button><div class="tag">Подробнее</div><h2 id="mt"></h2><div id="mb"></div></div></div>
+<script>
+var g=document.getElementById('glow');
+addEventListener('pointermove',function(e){g.style.left=e.clientX+'px';g.style.top=e.clientY+'px'});
+document.querySelectorAll('.card').forEach(function(c){c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--x',(e.clientX-r.left)+'px');c.style.setProperty('--y',(e.clientY-r.top)+'px')})});
+var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+
+var D={
+'лет':['Обо мне','Учусь в университете в Польше по англоязычной программе.','Аналитическое направление.','Цель: высокая успеваемость.'],
+'IELTS':['Английский','Использую английский в учёбе и преподавании.','Английский язык на высоком уровне.','IELTS 8.0+.'],
+'места на конкурсах':['Конкурсы','Участвую в городских конкурсах по химии и IT.','Химия и IT.','1 место по химии, 2 место по IT.'],
+'Научные проекты и инженерия':['Наука и инженерия','Научные проекты, связанные с инженерией.','Как соединять науку и инженерию на практике.','Собственные реальные приборы, которых не существует.'],
+'Приложения':['Приложения','Создаю собственные приложения.','Разработка приложений.','Готовые приложения собственного авторства.'],
+'Вайбкодинг':['Вайбкодинг','Учусь по выходным, чтобы зарабатывать самостоятельно.','Создание программ и сайтов вместе с ИИ.','Цель: первый собственный заработок.'],
+'Преподавание':['Преподавание','Преподавала английский для подготовки к SAT.','Английский и структура экзамена SAT.','Опыт преподавания.'],
+'Школа':['Школа','Закончила 10–11 класс.','Школьная программа.','Красный аттестат.'],
+'Ораторское мастерство':['Ораторское мастерство','Прошла курс по публичным выступлениям.','Искусство выступать перед аудиторией.','Полный курс пройден.'],
+'Университет':['Университет','Учусь в Польше на английском.','Аналитическое направление.','Цель: высокая успеваемость.']
+};
+var ov=document.getElementById('ov'),mt=document.getElementById('mt'),mb=document.getElementById('mb'),xb=document.getElementById('x');
+function ripple(x,y){[0,200].forEach(function(d){var r=document.createElement('div');r.className='ripple';r.style.left=x+'px';r.style.top=y+'px';r.style.animationDelay=d+'ms';document.body.appendChild(r);setTimeout(function(){r.remove()},1800)})}
+function openM(k){var d=D[k];if(!d)return;mt.textContent=d[0];
+mb.innerHTML='<div class="blk"><b>Чем занимаюсь</b>'+d[1]+'</div><div class="blk"><b>Что изучаю (моя база знаний)</b>'+d[2]+'</div><div class="blk"><b>Результат</b>'+d[3]+'</div>';
+ov.classList.add('open');ov.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';xb.focus()}
+function closeM(){ov.classList.remove('open');ov.setAttribute('aria-hidden','true');document.body.style.overflow=''}
+document.querySelectorAll('.card').forEach(function(c){
+c.setAttribute('tabindex','0');
+function go(x,y){ripple(x,y);setTimeout(function(){openM(c.querySelector('h3').textContent)},350)}
+c.addEventListener('click',function(e){go(e.clientX,e.clientY)});
+c.addEventListener('keydown',function(e){if(e.key==='Enter'){var r=c.getBoundingClientRect();go(r.left+r.width/2,r.top+r.height/2)}})});
+xb.addEventListener('click',closeM);
+ov.addEventListener('click',function(e){if(e.target===ov)closeM()});
+addEventListener('keydown',function(e){if(e.key==='Escape')closeM()});
+</script>
+</body>
+</html>
